@@ -40,7 +40,7 @@
     var r = far ? 4 + Math.random() * 6 : 9 + Math.random() * 15;
     return { x: Math.random() * W, y: first ? Math.random() * H : H + r * 2, r: r, sq: .94 + Math.random() * .1,
       v: (far ? .12 : .22) + Math.random() * .3, s: Math.random() * 6.28, sw: .15 + Math.random() * .35,
-      a: far ? .5 + Math.random() * .2 : .8 + Math.random() * .2 };
+      a: far ? .2 + Math.random() * .12 : .36 + Math.random() * .14 };
   }
   size(); for (var i = 0; i < N; i++) P.push(mk(true)); addEventListener("resize", size);
   function chk() { var show = hero.getBoundingClientRect().bottom < innerHeight * .35; if (show !== on) { on = show; cv.style.opacity = show ? 1 : 0 } }
