@@ -297,3 +297,15 @@ main,header,footer{position:relative;z-index:1}
 /* fixed header (reliable hide/show in iOS Safari) */
 .nav{position:fixed;top:12px;left:0;right:0;margin:0 auto}
 body{padding-top:var(--hh,74px)}
+
+/* mobile: nothing may overflow */
+h1,h2,h3,h4,p,li,a,span,b,strong{overflow-wrap:break-word}
+@media(max-width:759px){
+.steps.tl{gap:22px}
+.steps.tl .step{width:calc(50% - 24px);padding:14px 12px}
+.steps.tl .step b{width:34px;height:34px;top:14px;font-size:.9rem}
+.steps.tl .step:nth-child(odd) b{right:-41px}
+.steps.tl .step:nth-child(even) b{left:-41px}
+.steps.tl .step h3{font-size:clamp(.7rem,3.45vw,1.15rem);line-height:1.2;letter-spacing:-.01em;overflow-wrap:normal;word-break:normal}
+.steps.tl .step p{font-size:clamp(.78rem,3.4vw,.86rem);line-height:1.45}
+}
