@@ -1336,3 +1336,38 @@ footer {
 .title-clr {
     color: yellow;
 }
+/* ===== services dropdown, service cards, inner pages ===== */
+.dd { position: relative }
+.ddb { background: none; border: 0; color: inherit; font: inherit; font-size: .92rem; opacity: .85; cursor: pointer; padding: 0 }
+.ddb:hover, .dd.open .ddb { opacity: 1; color: var(--cyan) }
+.ddm { position: absolute; top: calc(100% + 12px); left: -14px; min-width: 270px; background: var(--navy); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 8px; box-shadow: 0 18px 40px rgba(0,0,0,.35); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: .2s }
+.ddm::before { content: ""; position: absolute; top: -14px; left: 0; right: 0; height: 14px }
+.ddm a { display: block; padding: 10px 14px; border-radius: 10px; opacity: .95 }
+.ddm a:hover { background: rgba(255,255,255,.08) }
+.dd:hover .ddm, .dd.open .ddm, .dd:focus-within .ddm { opacity: 1; visibility: visible; transform: none }
+@media(max-width:880px) {
+  .ddb { display: block; width: 100%; text-align: left; padding: 12px 0; opacity: .6; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; pointer-events: none }
+  .ddm { position: static; opacity: 1; visibility: inherit; transform: none; box-shadow: none; border: 0; background: none; padding: 0 0 6px 10px; min-width: 0 }
+  .ddm::before { display: none }
+}
+.svcrow { margin: 4px 0 14px }
+.svcrow .glass { text-decoration: none; transition: .2s }
+.svcrow .glass:hover { background: rgba(63,208,255,.2); border-color: var(--cyan); color: #fff }
+.svcgrid { grid-template-columns: 1fr }
+@media(min-width:560px) { .svcgrid { grid-template-columns: repeat(2, 1fr) } }
+@media(min-width:980px) { .svcgrid { grid-template-columns: repeat(3, 1fr) } }
+a.svc { display: block; text-decoration: none }
+.svc .ico { font-size: 2rem; margin-bottom: 8px }
+@media(min-width:800px) { footer .w.f4 { grid-template-columns: 2fr 1fr 1fr 1fr } }
+.hero.in { min-height: 0; display: block }
+.hero.in .w { padding: 56px 0 clamp(100px, 18vw, 140px) }
+.hero.in h1 { font-size: clamp(2rem, 6.5vw, 3.8rem) }
+.crumb { font-size: .85rem; color: #9db9dd; margin-bottom: 18px }
+.crumb a { color: var(--cyan) }
+.fnote { font-size: .85rem; color: #bcd3f2; margin: 16px 0 14px }
+.isecs { display: grid; gap: 16px }
+@media(min-width:860px) { .isecs { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) } }
+.isec h2 { font-size: clamp(1.2rem, 3vw, 1.6rem) }
+.isec ul { padding-left: 1.2em; margin: 0; color: var(--mut) }
+.isec li { margin: .45em 0 }
+.step .ico { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--cyan)); color: #031225; font-weight: 800; display: grid; place-items: center; margin-bottom: 10px }
