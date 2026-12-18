@@ -3,6 +3,7 @@
    so it behaves the same in Safari (iOS), Chrome (Android), Firefox and desktop browsers.
    The drop always fills completely, holds a moment, then the loader leaves once the page is ready. */
 (function () {
+  window.__nlActive = true;
   var FILL = 2000, HOLD = 600, MAXWAIT = 7000;
   var DROP = "M50 6C50 6 14 52 14 84a36 36 0 0 0 72 0C86 52 50 6 50 6Z";
   var el = document.createElement("div"); el.id = "nl"; el.setAttribute("aria-hidden", "true");
@@ -27,6 +28,8 @@
   function finish() {
     if (done) return; done = true;
     el.style.opacity = "0";
+    /* let the banner animation start as the loader fades */
+    setTimeout(function () { window.__nlDone = true; try { window.dispatchEvent(new Event("nl:done")) } catch (x) { var ev = document.createEvent("Event"); ev.initEvent("nl:done", true, true); window.dispatchEvent(ev) } }, 200);
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); root.style.overflow = prevOverflow }, 520);
   }
   /* page restored from the back/forward cache: no loader needed */
