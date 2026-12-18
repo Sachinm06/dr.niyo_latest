@@ -3,7 +3,7 @@
    so it behaves the same in Safari (iOS), Chrome (Android), Firefox and desktop browsers.
    The drop always fills completely, holds a moment, then the loader leaves once the page is ready. */
 (function () {
-  var FILL = 1700, HOLD = 450, MAXWAIT = 6000;
+  var FILL = 2000, HOLD = 600, MAXWAIT = 7000;
   var DROP = "M50 6C50 6 14 52 14 84a36 36 0 0 0 72 0C86 52 50 6 50 6Z";
   var el = document.createElement("div"); el.id = "nl"; el.setAttribute("aria-hidden", "true");
   el.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:2147483000;background:#04283e;background:radial-gradient(circle at 50% 40%,#0b4a6e,#04283e 70%);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;opacity:1;-webkit-transition:opacity .45s ease;transition:opacity .45s ease;-webkit-touch-callout:none;touch-action:none";
@@ -21,7 +21,7 @@
   }
   mount(); if (!mounted) document.addEventListener("DOMContentLoaded", mount);
 
-  var t0 = Date.now(), ready = document.readyState === "complete", done = false, doneAt = 0;
+  var vt = 0, last = 0, started = 0, ready = document.readyState === "complete", done = false, doneAt = 0;
   function onReady() { ready = true }
   if (!ready) window.addEventListener("load", onReady);
   function finish() {
@@ -38,15 +38,18 @@
     if (done) return;
     mount();
     w = w || document.getElementById("nlw"); v = v || document.getElementById("nlv"); s = s || document.getElementById("nls"); t = t || document.getElementById("nlt");
-    var now = Date.now(), e = now - t0, p = Math.min(1, e / FILL);
+    /* the clock starts at the first frame actually shown, and a stalled frame never skips the animation */
+    var now = Date.now(); if (!started) { started = now; last = now }
+    var dt = Math.min(now - last, 250); last = now; vt += dt;
+    var e = vt, p = Math.min(1, e / FILL);
     if (w) {
       w.setAttribute("transform", "translate(0 " + (125 - 101 * ease(p)).toFixed(2) + ")");
       v.setAttribute("transform", "translate(" + (-((e / 1100) % 1) * 50).toFixed(2) + " 0)");
       s.setAttribute("opacity", (.55 + .4 * Math.sin(e / 260)).toFixed(2));
       t.style.opacity = (.7 + .3 * Math.sin(e / 300)).toFixed(2);
     }
-    if (p >= 1 && !doneAt) doneAt = now;
-    if ((ready && doneAt && now - doneAt >= HOLD) || e >= MAXWAIT) { finish(); return }
+    if (p >= 1 && !doneAt) doneAt = vt;
+    if ((ready && doneAt && vt - doneAt >= HOLD) || now - started >= MAXWAIT) { finish(); return }
     (window.requestAnimationFrame || function (f) { return setTimeout(f, 16) })(frame);
   }
   frame();
