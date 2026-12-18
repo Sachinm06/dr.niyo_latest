@@ -1,31 +1,55 @@
-/* Water-drop loader: landing page only. The drop fills completely, then the site appears. */
+/* Water-drop loader (landing page only).
+   Animation is driven by JavaScript (requestAnimationFrame + SVG transform attributes), not CSS-on-SVG,
+   so it behaves the same in Safari (iOS), Chrome (Android), Firefox and desktop browsers.
+   The drop always fills completely, holds a moment, then the loader leaves once the page is ready. */
 (function () {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var FILL = 1700, HOLD = 450, MAXWAIT = 6000;
   var DROP = "M50 6C50 6 14 52 14 84a36 36 0 0 0 72 0C86 52 50 6 50 6Z";
-  var css = "#nl{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100vh;height:100dvh;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#0b4a6e,#04283e 70%);opacity:1;visibility:visible;-webkit-transition:opacity .35s ease,visibility .35s;transition:opacity .35s ease,visibility .35s}" +
-    "#nl.out{opacity:0;visibility:hidden;pointer-events:none}" +
-    "#nl svg{width:92px;height:120px;overflow:visible;-webkit-filter:drop-shadow(0 0 22px rgba(31,194,230,.45));filter:drop-shadow(0 0 22px rgba(31,194,230,.45))}" +
-    "#nl b{display:block;margin-top:22px;font:800 1.05rem/1 'Bricolage Grotesque',system-ui,-apple-system,sans-serif;letter-spacing:.28em;color:#cfeefa;padding-left:.28em;-webkit-animation:nlt 1.9s ease-in-out infinite;animation:nlt 1.9s ease-in-out infinite}" +
-    "#nl .w{-webkit-animation:nlfill 1.4s cubic-bezier(.45,.05,.35,1) both;animation:nlfill 1.4s cubic-bezier(.45,.05,.35,1) both}" +
-    "#nl .wv{-webkit-animation:nlwave 1.1s linear infinite;animation:nlwave 1.1s linear infinite}" +
-    "#nl .sh{-webkit-animation:nlsh 1.5s ease-in-out infinite;animation:nlsh 1.5s ease-in-out infinite}" +
-    "@-webkit-keyframes nlfill{from{-webkit-transform:translateY(125px)}to{-webkit-transform:translateY(24px)}}@keyframes nlfill{from{transform:translateY(125px)}to{transform:translateY(24px)}}" +
-    "@-webkit-keyframes nlwave{to{-webkit-transform:translateX(-50px)}}@keyframes nlwave{to{transform:translateX(-50px)}}" +
-    "@-webkit-keyframes nlsh{0%,100%{opacity:.5}60%{opacity:1}}@keyframes nlsh{0%,100%{opacity:.5}60%{opacity:1}}" +
-    "@-webkit-keyframes nlt{0%,100%{opacity:.55}60%{opacity:1}}@keyframes nlt{0%,100%{opacity:.55}60%{opacity:1}}" +
-    "html.nlon,html.nlon body{overflow:hidden}";
-  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var el = document.createElement("div"); el.id = "nl"; el.setAttribute("aria-hidden", "true");
-  el.innerHTML = '<svg viewBox="0 0 100 130"><defs><clipPath id="nlc"><path d="' + DROP + '"/></clipPath><linearGradient id="nlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe0f7"/><stop offset="1" stop-color="#0b8fc8"/></linearGradient></defs>' +
-    '<g clip-path="url(#nlc)"><g class="w"><g class="wv"><path fill="url(#nlg)" d="M0 8Q12.5 0 25 8T50 8T75 8T100 8T125 8T150 8V150H0Z"/></g></g></g>' +
+  el.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:2147483000;background:#04283e;background:radial-gradient(circle at 50% 40%,#0b4a6e,#04283e 70%);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;opacity:1;-webkit-transition:opacity .45s ease;transition:opacity .45s ease;-webkit-touch-callout:none;touch-action:none";
+  el.innerHTML = '<svg viewBox="0 0 100 130" width="92" height="120" style="overflow:visible;display:block"><defs><clipPath id="nlc"><path d="' + DROP + '"/></clipPath><linearGradient id="nlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe0f7"/><stop offset="1" stop-color="#0b8fc8"/></linearGradient></defs>' +
+    '<g clip-path="url(#nlc)"><g id="nlw" transform="translate(0 125)"><g id="nlv" transform="translate(0 0)"><path fill="url(#nlg)" d="M0 8Q12.5 0 25 8T50 8T75 8T100 8T125 8T150 8V150H0Z"/></g></g></g>' +
     '<path d="' + DROP + '" fill="none" stroke="#8de3f7" stroke-width="3" stroke-linejoin="round"/>' +
-    '<path class="sh" d="M33 78c0-10 5-20 11-28" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".7"/></svg><b>DR NIYO</b>';
-  var root = document.documentElement; root.classList.add("nlon");
-  var add = function () { document.body.insertBefore(el, document.body.firstChild) };
-  if (document.body) add(); else document.addEventListener("DOMContentLoaded", add);
-  var t0 = performance.now(), gone = false;
-  function leave() { if (gone) return; gone = true; setTimeout(function () { el.classList.add("out"); root.classList.remove("nlon") }, Math.max(0, 1650 - (performance.now() - t0))) }
-  if (document.readyState === "complete") leave(); else addEventListener("load", leave);
-  setTimeout(leave, 4500); /* never keep the visitor waiting on a slow image or script */
-  addEventListener("pageshow", function (e) { if (e.persisted) { gone = true; el.classList.add("out"); root.classList.remove("nlon") } });
+    '<path id="nls" d="M33 78c0-10 5-20 11-28" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".7"/></svg>' +
+    '<div id="nlt" style="margin-top:22px;padding-left:.28em;font:800 17px/1 \'Bricolage Grotesque\',-apple-system,BlinkMacSystemFont,\'Helvetica Neue\',Arial,sans-serif;letter-spacing:.28em;color:#cfeefa">DR NIYO</div>';
+  var root = document.documentElement, prevOverflow = "";
+  var mounted = false;
+  function mount() {
+    if (mounted || !document.body) return; mounted = true;
+    document.body.insertBefore(el, document.body.firstChild);
+    prevOverflow = root.style.overflow; root.style.overflow = "hidden";
+  }
+  mount(); if (!mounted) document.addEventListener("DOMContentLoaded", mount);
+
+  var t0 = Date.now(), ready = document.readyState === "complete", done = false, doneAt = 0;
+  function onReady() { ready = true }
+  if (!ready) window.addEventListener("load", onReady);
+  function finish() {
+    if (done) return; done = true;
+    el.style.opacity = "0";
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); root.style.overflow = prevOverflow }, 520);
+  }
+  /* page restored from the back/forward cache: no loader needed */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) finish() });
+
+  var w, v, s, t;
+  function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2 }
+  function frame() {
+    if (done) return;
+    mount();
+    w = w || document.getElementById("nlw"); v = v || document.getElementById("nlv"); s = s || document.getElementById("nls"); t = t || document.getElementById("nlt");
+    var now = Date.now(), e = now - t0, p = Math.min(1, e / FILL);
+    if (w) {
+      w.setAttribute("transform", "translate(0 " + (125 - 101 * ease(p)).toFixed(2) + ")");
+      v.setAttribute("transform", "translate(" + (-((e / 1100) % 1) * 50).toFixed(2) + " 0)");
+      s.setAttribute("opacity", (.55 + .4 * Math.sin(e / 260)).toFixed(2));
+      t.style.opacity = (.7 + .3 * Math.sin(e / 300)).toFixed(2);
+    }
+    if (p >= 1 && !doneAt) doneAt = now;
+    if ((ready && doneAt && now - doneAt >= HOLD) || e >= MAXWAIT) { finish(); return }
+    (window.requestAnimationFrame || function (f) { return setTimeout(f, 16) })(frame);
+  }
+  frame();
+  /* safety net in case animation frames are paused (background tab) */
+  setTimeout(function () { if (!done) finish() }, MAXWAIT + 800);
 })();
