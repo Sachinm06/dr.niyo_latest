@@ -125,7 +125,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link href="/style.css?v=13" rel="stylesheet" />
+    <link href="/style.css?v=14" rel="stylesheet" />
   </head>
 <body>
 <script src="/loader.js?v=7"></script>
@@ -339,5 +339,6 @@
 function setup(){if(mq.matches){if(!line){line=document.createElement("div");line.className="tl-line";line.innerHTML="<i></i>";s.insertBefore(line,s.firstChild);fill=line.firstChild}s.classList.add("tl");upd()}else{s.classList.remove("tl");if(line){line.remove();line=null}items.forEach(function(i){i.classList.remove("on")})}}
 function upd(){tick=false;if(!line)return;var r=s.getBoundingClientRect(),at=innerHeight*.62-r.top,h=Math.max(0,Math.min(r.height,at));fill.style.height=h+"px";items.forEach(function(i){var b=i.querySelector("b"),y=b.getBoundingClientRect().top+20-r.top;i.classList.toggle("on",h>=y)})}
 addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener("resize",setup);(mq.addEventListener?mq.addEventListener("change",setup):mq.addListener(setup));setup();})();</script>
+<script>(function(){var h=document.querySelector(".nav");if(!h)return;var last=scrollY,tick=false;function u(){tick=false;var y=Math.max(0,scrollY),d=y-last;if(y<90)h.classList.remove("hide");else if(d>6)h.classList.add("hide");else if(d<-6)h.classList.remove("hide");if(Math.abs(d)>6||y<90)last=y}addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(u)}},{passive:true});})();</script>
 </body>
 </html>

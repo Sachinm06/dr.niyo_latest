@@ -286,3 +286,8 @@ main,header,footer{position:relative;z-index:1}
 .steps.tl .step p{font-size:.86rem}
 .steps.tl .step:nth-child(even){text-align:left}
 }
+
+/* header hides on scroll down, returns on scroll up */
+.nav{transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s ease;will-change:transform}
+.nav.hide{transform:translateY(-140%);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.nav{transition:none}}
