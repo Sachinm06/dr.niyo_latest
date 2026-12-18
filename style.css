@@ -235,3 +235,8 @@ main,header,footer{position:relative;z-index:1}
  .view{height:300px}
 }
 @media(max-width:759px){.t1 .art{display:none}}
+
+.nav .bar{background:rgba(4,40,62,.94);border-color:rgba(255,255,255,.12);box-shadow:0 10px 40px rgba(4,54,79,.3);padding-block:8px}
+.nav a.l{color:#cfeaf5}.nav a.l:hover{color:#fff}
+.nav .btn.dark{background:var(--cyan);color:#032535}
+.logo img{height:42px;width:auto;display:block}
