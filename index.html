@@ -297,7 +297,7 @@
   for (var j = 0; j < 14; j++) { var b = document.createElement("span"); b.className = "bub"; var q = rand(6, 16); b.style.cssText = "width:" + q + "px;height:" + q + "px;left:" + rand(4, 96) + "%;--d:" + rand(4, 9) + "s;animation-delay:-" + rand(0, 8) + "s"; good.appendChild(b) }
   function set(v) {
     good.style.clipPath = "inset(0 0 0 " + v + "%)"; hd.style.left = v + "%";
-    var k = 1 - v / 100;
+    var k = v / 100;
     tds.firstChild.nodeValue = Math.round(45 + k * 600);
     clr.firstChild.nodeValue = Math.round(100 - k * 100 * 0.9 - 0);
     irn.textContent = k > .66 ? "High" : k > .33 ? "Medium" : "Low";
