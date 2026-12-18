@@ -20,6 +20,8 @@
     "#nl .w,.nlk .w{animation:nlfill 1.5s cubic-bezier(.45,.05,.35,1) infinite}" +
     "#nl .wv,.nlk .wv{animation:nlwave 1.1s linear infinite}" +
     "#nl .sh,.nlk .sh{animation:nlsh 1.5s ease-in-out infinite}" +
+    "#nl .w{animation:nlfill1 1.4s cubic-bezier(.45,.05,.35,1) both}" +
+    "@keyframes nlfill1{from{transform:translateY(125px)}to{transform:translateY(24px)}}" +
     "@keyframes nlpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}" +
     "@keyframes nlfill{0%{transform:translateY(125px)}65%,100%{transform:translateY(24px)}}" +
     "@keyframes nlwave{to{transform:translateX(-50px)}}" +
@@ -33,7 +35,8 @@
     el.innerHTML = svg("a") + "<b>DR NIYO</b>";
     var add = function () { document.body.insertBefore(el, document.body.firstChild) };
     if (document.body) add(); else document.addEventListener("DOMContentLoaded", add);
-    var hide = function () { el.classList.add("out") };
+    /* the drop fills completely first (1.4s), then the loader leaves once the page is ready */
+    var t0 = performance.now(), ready = false, hide = function () { setTimeout(function () { el.classList.add("out") }, Math.max(0, 1650 - (performance.now() - t0))) };
     if (document.readyState === "complete") hide(); else addEventListener("load", hide);
   }
 
