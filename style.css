@@ -257,3 +257,14 @@ main,header,footer{position:relative;z-index:1}
 .pc .pp{font:800 1.5rem var(--f-display);letter-spacing:-.03em;color:var(--deep)}
 .pc .btn{align-self:flex-start;margin-top:6px}
 .pc.hot{background:linear-gradient(160deg,#0b6ea8,#04364f);color:#fff}.pc.hot p{color:#bfe6f5}.pc.hot .pp{color:#ffd23f}.pc.hot .btn.dark{background:var(--cyan);color:#032535}
+
+.himg{margin:0;border-radius:30px;overflow:hidden;box-shadow:0 24px 70px rgba(4,54,79,.16);border:1px solid #fff}
+.himg img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover}
+.pc .pi{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px;margin-bottom:6px}
+.mcs{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.mcs{grid-template-columns:repeat(3,1fr)}}
+.mc{display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:rgba(255,255,255,.75);border:1px solid #fff;box-shadow:0 16px 50px rgba(4,54,79,.07);text-decoration:none;transition:transform .3s,box-shadow .3s}
+.mc:hover{transform:translateY(-5px);box-shadow:0 26px 70px rgba(4,54,79,.14)}
+.mc img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.mc div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.mc h3{font-size:1.5rem}.mc .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;color:var(--sea)}
