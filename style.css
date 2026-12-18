@@ -1,7 +1,7 @@
 
 /* Concept A "Clear": light water, glass bento. Boldness lives in one place: the drag-to-clear hero glass. */
 :root {
-  --ice: #eaf4f8;
+  --ice: #c3dae6;
   --paper: #ffffff;
   --ink: #06202f;
   --mute: #4d6b7a;
@@ -25,8 +25,8 @@ p { margin: 0; color: var(--mute); max-width: 60ch }
 
 /* liquid blobs */
 .blob { position: fixed; z-index: 0; pointer-events: none; filter: blur(70px); opacity: .55; border-radius: 42% 58% 60% 40% / 50% 40% 60% 50%; animation: morph 18s ease-in-out infinite alternate }
-.blob.b1 { width: 520px; height: 520px; background: #9fe3f5; top: -120px; right: -140px }
-.blob.b2 { width: 460px; height: 460px; background: #c9e7ff; bottom: 8%; left: -160px; animation-delay: -6s }
+.blob.b1 { width: 520px; height: 520px; background: #7fd0ea; top: -120px; right: -140px }
+.blob.b2 { width: 460px; height: 460px; background: #a8cfee; bottom: 8%; left: -160px; animation-delay: -6s }
 @keyframes morph { to { border-radius: 60% 40% 40% 60% / 40% 60% 40% 60%; transform: translate(40px, 30px) rotate(25deg) } }
 header, main, footer { position: relative; z-index: 1 }
 
@@ -220,3 +220,18 @@ footer a:hover { color: var(--sea) }
 .drop{position:relative}
 .nav .dd{position:relative}
 model-viewer::part(default-progress-bar){display:none}
+
+body{background:linear-gradient(180deg,#cfe3ee,#b7d2e1)}
+main,header,footer{position:relative;z-index:1}
+@media(max-width:939px){
+ .hero{display:flex;flex-direction:column;gap:22px;padding-top:28px}
+ .hero>div:first-child{display:contents}
+ .hero .eyebrow{order:1;align-self:flex-start;margin:0}
+ .hero h1{order:2;font-size:clamp(3rem,15vw,4.6rem)}
+ .hero .reveal{order:3}
+ .hero .lead{order:4;margin:0}
+ .hero .cta{order:5}
+ .hero .trust{order:6;margin:0}
+ .view{height:300px}
+}
+@media(max-width:759px){.t1 .art{display:none}}
